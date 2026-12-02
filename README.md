@@ -126,10 +126,13 @@ WorkingDirectory=/path/to/NightOS
 ExecStart=/usr/bin/python3 /path/to/NightOS/battery_monitor.py
 Restart=on-failure
 RestartSec=5
+Environment=PYTHONUNBUFFERED=1
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+The `PYTHONUNBUFFERED=1` setting ensures that Python writes log messages immediately, allowing systemd to record monitoring activity in real time.
 
 Replace `YOUR_LINUX_USERNAME` and `/path/to/NightOS` with your actual Linux username and project directory.
 
