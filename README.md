@@ -92,10 +92,12 @@ python3 battery_monitor.py
 
 NightOS will:
 
-- Check the battery percentage every 10 seconds.
-- Detect charger connection and disconnection.
+- Check the charger connection every 5 seconds.
+- Require 3 consecutive readings to confirm a charger state change.
+- Check the battery percentage every 15 seconds.
 - Send a warning when the battery drops below 20%.
-- Send notifications through Telegram.
+- Send notifications through Telegram when the charger is connected or disconnected.
+- Log battery readings and monitoring events.
 
 To stop the monitor, press `Ctrl + C`.
 
